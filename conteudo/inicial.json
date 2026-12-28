@@ -1,0 +1,395 @@
+{
+  "site": {
+    "nome": "Fernando Sidon",
+    "legenda": "cinema e audiovisual",
+    "atuacao": [
+      "montagem",
+      "edição de vídeo",
+      "edição online e conform",
+      "produção"
+    ],
+    "rodapeNome": "pós-produção · RJ",
+    "sobreLegenda": "editor de vídeo · conformer / editor online",
+    "sobreTexto": "Editor de vídeo e Conformer/Editor Online. A maior parte da minha formação profissional é na pós-produção, onde atuo há mais de 4 anos realizando filmes e séries com parceiros como Netflix, Amazon Prime, Globoplay e HBO, passando pelo laboratório digital e pelo conform.\n\nPara além da pós-produção, produzi e idealizei o Festival Audiovisual Universitário (FESTA), atualmente em sua segunda edição.",
+    "habilidades": [
+      "Montagem",
+      "Edição de vídeo",
+      "Edição online",
+      "Conform",
+      "Laboratório digital",
+      "Produção"
+    ],
+    "contatoLegenda": "para projetos, freelas e parcerias",
+    "email": "fernandocostalimasidon@gmail.com",
+    "whatsapp": "(21) 96954-9690",
+    "instagram": "fsidonn",
+    "fundo": "fundo.jpg",
+    "descricaoBusca": "Portfólio de Fernando Sidon: montagem, edição de vídeo, edição online, conform e produção no Rio de Janeiro."
+  },
+  "categorias": [
+    {
+      "id": "edicao",
+      "nome": "Edição de vídeo"
+    },
+    {
+      "id": "producao",
+      "nome": "Produção"
+    },
+    {
+      "id": "conform",
+      "nome": "Finalização / Conform"
+    },
+    {
+      "id": "filmes",
+      "nome": "Filmes"
+    },
+    {
+      "id": "lab",
+      "nome": "Laboratório digital"
+    }
+  ],
+  "projetos": [
+    {
+      "categoria": "edicao",
+      "titulo": "Afya · Dia Mundial da Saúde",
+      "tipo": "Filme publicitário",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "afya-dia-mundial-saude-1.jpg",
+      "imagens": [
+        "afya-dia-mundial-saude-2.jpg",
+        "afya-dia-mundial-saude-3.jpg"
+      ],
+      "tamanho": "largo",
+      "cliente": "Afya",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtu.be/V38v9pNOJEk"
+        }
+      ],
+      "descricao": "Edição de vídeo e criação de vídeo com IA para filme publicitário da faculdade de medicina Afya."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Afya · Vestibular 2025",
+      "tipo": "Filme publicitário",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "afya-vestibular-1.jpg",
+      "imagens": [
+        "afya-vestibular-2.jpg",
+        "afya-vestibular-3.jpg"
+      ],
+      "tamanho": "largo",
+      "cliente": "Afya",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtu.be/GzbljGi12kk"
+        }
+      ],
+      "descricao": "Edição de filme publicitário da faculdade de medicina Afya."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Dabelle Beauty · Make",
+      "tipo": "Filme publicitário",
+      "ano": "2025/2026",
+      "funcao": "Edição de vídeo",
+      "capa": "dabelle-make-1.jpg",
+      "imagens": [
+        "dabelle-make-2.jpg"
+      ],
+      "tamanho": "quadrado",
+      "foco": [
+        0.5,
+        0.2
+      ],
+      "vertical": true,
+      "cliente": "Duty Cosméticos",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtube.com/shorts/xpZZddrrGW4"
+        }
+      ],
+      "descricao": "Edição de vídeo para filme publicitário da linha de maquiagem Dabelle Beauty, da Duty Cosméticos."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Dabelle Beauty · Boca Perfeita",
+      "tipo": "Filme publicitário",
+      "ano": "2025/2026",
+      "funcao": "Edição de vídeo",
+      "capa": "dabelle-boca-perfeita-1.jpg",
+      "imagens": [
+        "dabelle-boca-perfeita-2.jpg"
+      ],
+      "tamanho": "quadrado",
+      "cliente": "Duty Cosméticos",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtu.be/e0yWNcIJYMk"
+        }
+      ],
+      "descricao": "Edição de vídeo para filme publicitário da Dabelle Beauty, da Duty Cosméticos."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Vozes pela Liberdade",
+      "tipo": "Filme publicitário",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "vozes-pela-liberdade-1.jpg",
+      "imagens": [
+        "vozes-pela-liberdade-2.jpg",
+        "vozes-pela-liberdade-3.jpg"
+      ],
+      "tamanho": "quadrado",
+      "foco": [
+        0.5,
+        0.35
+      ],
+      "vertical": true,
+      "cliente": "ONG Vozes pela Liberdade",
+      "links": [
+        {
+          "texto": "Assistir",
+          "url": "https://drive.google.com/file/d/1wia9ZDeK3BvjKy8dQydj3oFz-nbnoxJR/view"
+        }
+      ],
+      "descricao": "Edição de filme publicitário para a ONG Vozes pela Liberdade, em campanha de conscientização sobre o tráfico humano."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Dunorte · Terrine",
+      "tipo": "Filme publicitário",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "dunorte-terrine-1.jpg",
+      "imagens": [
+        "dunorte-terrine-2.jpg",
+        "dunorte-terrine-3.jpg"
+      ],
+      "tamanho": "quadrado",
+      "cliente": "Dunorte",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtu.be/T8MFd87Of9c"
+        }
+      ],
+      "descricao": "Edição de vídeo e criação de vídeo com IA para a série de receitas de Natal da marca alimentícia Dunorte."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Dunorte · Pernil com Ameixa",
+      "tipo": "Filme publicitário",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "dunorte-pernil-ameixa-1.jpg",
+      "imagens": [
+        "dunorte-pernil-ameixa-2.jpg",
+        "dunorte-pernil-ameixa-3.jpg"
+      ],
+      "tamanho": "quadrado",
+      "cliente": "Dunorte",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtu.be/aIRB5VwCjd0"
+        }
+      ],
+      "descricao": "Edição de vídeo e criação de vídeo com IA para a série de receitas de Natal da marca alimentícia Dunorte."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "Dunorte · Cheesecake",
+      "tipo": "Filme publicitário",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "dunorte-cheesecake-1.jpg",
+      "imagens": [
+        "dunorte-cheesecake-2.jpg",
+        "dunorte-cheesecake-3.jpg"
+      ],
+      "tamanho": "quadrado",
+      "cliente": "Dunorte",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir no YouTube",
+          "url": "https://youtu.be/ntrLKCv9BZU"
+        }
+      ],
+      "descricao": "Edição de vídeo e criação de vídeo com IA para a série de receitas de Natal da marca alimentícia Dunorte."
+    },
+    {
+      "categoria": "edicao",
+      "titulo": "FQM · Calcitran Triflex",
+      "tipo": "Comercial",
+      "ano": "2025",
+      "funcao": "Edição de vídeo",
+      "capa": "fqm-calcitran-1.jpg",
+      "imagens": [
+        "fqm-calcitran-2.jpg"
+      ],
+      "tamanho": "faixa",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "cliente": "FQM",
+      "produtora": "Last Potato",
+      "links": [
+        {
+          "texto": "Assistir vídeo 1",
+          "url": "https://youtu.be/hFFvxEAeSrE"
+        },
+        {
+          "texto": "Assistir vídeo 2",
+          "url": "https://youtu.be/sH9hRep5j_s"
+        }
+      ],
+      "descricao": "Edição de dois vídeos para a campanha do Calcitran Triflex, da farmacêutica FQM."
+    },
+    {
+      "categoria": "producao",
+      "titulo": "FESTA I",
+      "tipo": "Festival Audiovisual Universitário",
+      "ano": "2025",
+      "funcao": "Produção e idealização",
+      "capa": "festa-1.jpg",
+      "imagens": [],
+      "tamanho": "cartaz",
+      "capaInteira": true,
+      "links": [
+        {
+          "texto": "Ver no Instagram",
+          "url": "https://www.instagram.com/festaudiovisual/"
+        }
+      ],
+      "descricao": "Produtor e idealizador do FESTA I, com exibições de longas e debates com diretores (Manas, Malu e Kasa Branca), mostras de curtas universitários, palestras e workshops.\n\nFestival realizado em parceria com o Museu de Arte Moderna (MAM)."
+    },
+    {
+      "categoria": "producao",
+      "titulo": "FESTA II",
+      "tipo": "Festival Audiovisual Universitário",
+      "ano": "2026",
+      "funcao": "Produção e idealização",
+      "capa": "festa-2.jpg",
+      "imagens": [],
+      "tamanho": "cartaz",
+      "capaInteira": true,
+      "links": [
+        {
+          "texto": "Ver no Instagram",
+          "url": "https://www.instagram.com/festaudiovisual/"
+        }
+      ],
+      "descricao": "Produtor e idealizador do FESTA II, com debates e palestras com nomes como Jorge Furtado, Gabriel Domingues e Lílis Soares, mostras de curtas universitários e workshops.\n\nFestival realizado em parceria com o Museu de Arte Moderna (MAM)."
+    },
+    {
+      "categoria": "conform",
+      "titulo": "Verão da Lata",
+      "tipo": "Longa-metragem",
+      "ano": "2026",
+      "funcao": "Edição online / Conform",
+      "capa": "verao-da-lata-cena.jpg",
+      "imagens": [
+        "verao-da-lata-cartaz.jpg"
+      ],
+      "tamanho": "destaque",
+      "foco": [
+        0.5,
+        0.38
+      ],
+      "produtora": "O2 Pós",
+      "festivais": "Festival de Brasília 2026 e Festival do Rio 2026",
+      "sinopse": "No verão de 1987, no Rio de Janeiro, milhares de latas de maconha aparecem misteriosamente nas praias cariocas e provocam uma corrida pelo inesperado “ouro verde”. Para investigar o caso, o delegado Dantas reúne dois policiais federais de temperamentos opostos: Sandra, uma tira malandra e viciada em jogo, e Brasa, um devoto do protocolo que nunca prendeu ninguém. Cercada por traficantes, policiais corruptos, jornalistas e oportunistas, a dupla precisa superar as diferenças antes que o caos tome conta do litoral. Uma comédia policial baseada em baseados reais."
+    },
+    {
+      "categoria": "filmes",
+      "titulo": "Distâncias",
+      "tipo": "Filme",
+      "ano": "2025",
+      "funcao": "Assistência de montagem",
+      "capa": "distancias-cena.jpg",
+      "imagens": [
+        "distancias-cartaz.jpg"
+      ],
+      "tamanho": "destaque",
+      "foco": [
+        0.5,
+        0.35
+      ],
+      "direcao": "Matheus Gomes",
+      "produtora": "Matizar Filmes",
+      "links": [
+        {
+          "texto": "Assistir",
+          "url": "https://drive.google.com/file/d/1Ni6QQ3qLFHeXowTUbBIXD0j46xsnNQ5s/view"
+        }
+      ],
+      "descricao": "Entre lembranças e deslocamentos, “Distâncias”, dirigido por Matheus Gomes, fala sobre acesso, imaginação e as barreiras que atravessam a produção artística na periferia.\n\nO filme foi um dos vencedores e selecionados da 1ª edição do Fala Tu Lab, laboratório audiovisual voltado para estudantes cotistas e bolsistas da Região Metropolitana do Rio de Janeiro, realizado pela Matizar Filmes em correalização com a Baluarte."
+    },
+    {
+      "categoria": "lab",
+      "titulo": "Máscaras de Oxigênio Não Cairão Automaticamente",
+      "tipo": "Série · HBO",
+      "ano": "2025",
+      "funcao": "Laboratório digital",
+      "capa": "mascaras.jpg",
+      "imagens": [],
+      "tamanho": "grande",
+      "cliente": "HBO",
+      "direcao": "Marcelo Gomes",
+      "produtora": "O2 Pós",
+      "sinopse": "Diante da falta de informação, do forte preconceito da época e da proibição do medicamento AZT (que ainda não era autorizado no país), Nando se junta a outros profissionais da aviação, à dra. Joana e à drag queen Raul para criar uma rede clandestina de contrabando. Aproveitando a rotina de voos internacionais, eles passam a trazer os remédios dos Estados Unidos para salvar vidas no Rio de Janeiro e construir uma forte rede de solidariedade."
+    },
+    {
+      "categoria": "lab",
+      "titulo": "Os 4 da Candelária",
+      "tipo": "Netflix",
+      "ano": "2025",
+      "funcao": "Laboratório digital",
+      "capa": "os-4-da-candelaria.jpg",
+      "imagens": [],
+      "tamanho": "grande",
+      "cliente": "Netflix",
+      "sinopse": "Enquanto tentam sobreviver nas ruas do Rio de Janeiro, quatro amigos buscam apoio uns nos outros e sonham com um futuro melhor. Até que uma tragédia acontece."
+    },
+    {
+      "categoria": "lab",
+      "titulo": "Pedaço de Mim",
+      "tipo": "Netflix",
+      "ano": "2025",
+      "funcao": "Laboratório digital",
+      "capa": "pedaco-de-mim.jpg",
+      "imagens": [],
+      "tamanho": "grande",
+      "cliente": "Netflix",
+      "sinopse": "Um fenômeno raro faz com que uma mulher fique grávida de gêmeos de dois pais diferentes. Agora, ela luta para manter a família unida (e os segredos bem escondidos)."
+    },
+    {
+      "categoria": "lab",
+      "titulo": "Corrida dos Bichos",
+      "tipo": "Amazon Prime",
+      "ano": "2025",
+      "funcao": "Laboratório digital",
+      "capa": "corrida-dos-bichos.jpg",
+      "imagens": [],
+      "tamanho": "grande",
+      "cliente": "Amazon Prime",
+      "sinopse": "Uma catástrofe ambiental destruiu o Rio de Janeiro, fazendo com que a cidade fosse dividida brutalmente em castas sociais. Um dos maiores entretenimentos dessa nova sociedade é a Corrida dos Bichos, um jogo em que magnatas controlam pessoas de classes baixas em uma corrida sangrenta por um prêmio milionário. Nesse cenário, Mano, um rapaz que liderava um grupo rebelde que sabotava o jogo, se vê obrigado a entrar na disputa para salvar a vida da irmã."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+---
+import {paragrafos, type Projeto} from '../lib/conteudo'
+interface Props {
+  projeto: Projeto
+  categoria: string
+}
+const {projeto: p, categoria} = Astro.props
+const ficha = [
+  ['Função', p.funcao],
+  ['Cliente', p.cliente],
+  ['Direção', p.direcao],
+  ['Produtora', p.produtora],
+  ['Festivais', p.festivais],
+].filter(([, v]) => v)
+const fotos = [p.capa, ...p.imagens].filter((f) => !!f)
+---
+
+<dialog class="panel" id={p.id} aria-labelledby={`t-${p.id}`}>
+  <div class="win">
+    <div class="win-bar">
+      <span class="rec">{categoria.toUpperCase()}</span>
+      <button class="close" type="button" data-fechar>FECHAR ✕</button>
+    </div>
+    <div class="panel-body" tabindex="-1" autofocus>
+      <div class="p-grid">
+        <div>
+          <h2 class="p-title" id={`t-${p.id}`}>{p.titulo}</h2>
+          {p.ano && <p class="p-meta">[ {p.ano} ]</p>}
+          {p.tipo && <p class="p-meta">{p.tipo.toUpperCase()}</p>}
+          {p.funcao && <p class="p-role">{p.funcao}</p>}
+          <div class="p-desc">
+            {paragrafos(p.descricao).map((t) => <p>{t}</p>)}
+            {p.sinopse && <h3>Sinopse</h3>}
+            {paragrafos(p.sinopse).map((t) => <p>{t}</p>)}
+          </div>
+          {ficha.length > 0 && <dl class="ficha">{ficha.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
+          {
+            p.links.length > 0 && (
+              <div class="p-links">
+                {p.links.map((l) => (
+                  <a class="btn" href={l.url} target="_blank" rel="noopener">{l.texto || 'Assistir'} ↗</a>
+                ))}
+              </div>
+            )
+          }
+        </div>
+        <div class:list={['p-photos', {vgrid: p.vertical}]}>
+          {
+            fotos.map((f) => (
+              <figure class:list={['p-photo', {vert: p.vertical}]}>
+                {!p.vertical && <img class="blur" src={f.src} srcset={f.srcset} sizes="60px" alt="" loading="lazy" />}
+                <img src={f.src} srcset={f.srcset} sizes={p.vertical ? '210px' : '(max-width:760px) 90vw, 430px'} alt={`Imagem de ${p.titulo}`} loading="lazy" />
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

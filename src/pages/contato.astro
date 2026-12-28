@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'
+import {lerConteudo, linkWhatsApp, usuarioInstagram} from '../lib/conteudo'
+const {site} = await lerConteudo()
+const insta = site.instagram && usuarioInstagram(site.instagram)
+const contatos = [
+  site.email && {rotulo: 'E-mail', texto: site.email, url: `mailto:${site.email}`},
+  site.whatsapp && {rotulo: 'WhatsApp', texto: site.whatsapp, url: linkWhatsApp(site.whatsapp)},
+  insta && {rotulo: 'Instagram', texto: `@${insta}`, url: `https://www.instagram.com/${insta}/`},
+  site.linkedin && {rotulo: 'LinkedIn', texto: 'Ver perfil', url: site.linkedin},
+].filter((c) => !!c)
+---
+
+<Base titulo="Contato" atual="contato">
+  <div class="page">
+    <div class="win">
+      <div class="win-bar"><span class="rec">CONTATO</span><span>CENA 03</span></div>
+      <div class="inner">
+        <h1>Contato</h1>
+        {site.contatoLegenda && <p class="lede">[{site.contatoLegenda}]</p>}
+        <ul class="contact-list">
+          {contatos.map((c) => <li><span>{c.rotulo}</span><a href={c.url}>{c.texto}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'
+import {lerConteudo, paragrafos} from '../lib/conteudo'
+const {site} = await lerConteudo()
+---
+
+<Base titulo="Sobre mim" atual="sobre">
+  <div class="page">
+    <div class="win">
+      <div class="win-bar"><span class="rec">SOBRE</span><span>CENA 02</span></div>
+      <div class="inner">
+        <h1>Sobre mim</h1>
+        {site.sobreLegenda && <p class="lede">[{site.sobreLegenda}]</p>}
+        {
+          site.sobreFoto && (
+            <div class="portrait">
+              <img src={site.sobreFoto.src} srcset={site.sobreFoto.srcset} sizes="(max-width:640px) 100vw, 590px" style={`object-position:${site.sobreFoto.posicao}`} alt={site.nome} />
+            </div>
+          )
+        }
+        {paragrafos(site.sobreTexto).map((t) => <p>{t}</p>)}
+        {!!site.habilidades?.length && <ul class="skills">{site.habilidades.map((h) => <li>{h}</li>)}</ul>}
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro'
+import CardProjeto from '../components/CardProjeto.astro'
+import {lerConteudo} from '../lib/conteudo'
+import {mosaico} from '../lib/mosaico'
+const {categorias} = await lerConteudo()
+const dois = (n: number) => String(n).padStart(2, '0')
+let quadro = 0
+// código de tempo decorativo no canto de cada quadro
+const timecode = () => {
+  const n = quadro++ * 37 + 11
+  return `00:${dois((n * 3) % 60)}:${dois((n * 7) % 60)}:${dois((n * 13) % 24)}`
+}
+const blocos = categorias.map((c) => {
+  const estilos = mosaico(c.projetos.map((p) => p.tamanho))
+  return {...c, quadros: c.projetos.map((p, i) => ({p, estilo: estilos[i], tc: timecode(), largo: !/--c:2;/.test(estilos[i])}))}
+})
+---
+
+<Base titulo="Projetos" atual="projetos">
+  <div class="wrap">
+    <h1 class="so-leitor">Projetos</h1>
+    <div class="filters" role="group" aria-label="Filtrar por categoria">
+      <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      {categorias.map((c) => <button class="chip" type="button" data-filtro={c.id} aria-pressed="false">{c.nome}</button>)}
+    </div>
+    {
+      blocos.map((c) => (
+        <section class="win cat" data-cat={c.id}>
+          <div class="cat-head">
+            <h2>{c.nome}</h2>
+            <span>{dois(c.quadros.length)} {c.quadros.length > 1 ? 'projetos' : 'projeto'}</span>
+          </div>
+          <div class="mosaic">
+            {c.quadros.map(({p, estilo, tc, largo}) => {
+              const sizes = largo ? '(max-width:760px) 92vw, 1100px' : '(max-width:760px) 46vw, 370px'
+              return (
+                <a class="tile" href={`#${p.id}`} style={estilo} aria-haspopup="dialog">
+                  {p.capa && p.capaInteira && <img class="blur" src={p.capa.src} srcset={p.capa.srcset} sizes="60px" alt="" loading="lazy" />}
+                  {p.capa && (
+                    <img class:list={['ph', {contain: p.capaInteira}]} src={p.capa.src} srcset={p.capa.srcset} sizes={sizes} style={`object-position:${p.capa.posicao}`} alt="" loading="lazy" />
+                  )}
+                  <span class="tc" aria-hidden="true">{tc}</span>
+                  <span class="cap">
+                    <b>{p.titulo}</b>
+                    <i>{[p.tipo, p.ano].filter(Boolean).join(' · ')}</i>
+                  </span>
+                </a>
+              )
+            })}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <Fragment slot="fora">
+    <button class="to-top" type="button" aria-label="Voltar ao topo"><span aria-hidden="true">↑</span> Topo</button>
+    {categorias.map((c) => c.projetos.map((p) => <CardProjeto projeto={p} categoria={c.nome} />))}
+  </Fragment>
+</Base>
+
+<script>
+  /* filtros */
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip')
+  const blocos = document.querySelectorAll<HTMLElement>('.cat')
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filtro
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)))
+      blocos.forEach((b) => (b.hidden = f !== 'todos' && b.dataset.cat !== f))
+    }),
+  )
+
+  /* card do projeto: cada um tem link próprio (/projetos/#nome) e o botão voltar do celular fecha o card */
+  let abertoPeloClique = false
+  const cards = [...document.querySelectorAll<HTMLDialogElement>('dialog.panel')]
+  const sincronizar = () => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    cards.forEach((d) => d.id !== id && d.open && d.close())
+    const card = cards.find((d) => d.id === id)
+    if (card && !card.open) {
+      card.showModal()
+      card.querySelector('.panel-body')!.scrollTop = 0
+    }
+  }
+  const fechar = () => {
+    if (abertoPeloClique) history.back()
+    else {
+      history.replaceState(null, '', location.pathname)
+      sincronizar()
+    }
+    abertoPeloClique = false
+  }
+  document.querySelectorAll<HTMLAnchorElement>('.tile').forEach((t) =>
+    t.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return
+      e.preventDefault()
+      history.pushState(null, '', t.hash)
+      abertoPeloClique = true
+      sincronizar()
+    }),
+  )
+  cards.forEach((d) => {
+    d.addEventListener('cancel', (e) => {
+      e.preventDefault()
+      fechar()
+    })
+    d.addEventListener('click', (e) => {
+      if (e.target === d || (e.target as Element).closest('[data-fechar]')) fechar()
+    })
+  })
+  addEventListener('popstate', () => {
+    abertoPeloClique = false
+    sincronizar()
+  })
+  sincronizar()
+
+  /* voltar ao topo */
+  const topo = document.querySelector<HTMLButtonElement>('.to-top')!
+  const verTopo = () => topo.classList.toggle('on', scrollY > 500)
+  addEventListener('scroll', verTopo, {passive: true})
+  topo.addEventListener('click', () => {
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    scrollTo({top: 0, behavior: suave ? 'smooth' : 'auto'})
+    topo.blur()
+  })
+  verTopo()
+</script>

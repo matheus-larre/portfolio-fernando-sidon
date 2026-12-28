@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro'
+import {lerConteudo} from '../lib/conteudo'
+const {site} = await lerConteudo()
+---
+
+<Base semTopo>
+  <section id="inicio" aria-label="Início">
+    <div class="win home-card">
+      <div class="win-bar"><span class="rec">REC</span><span>00:00:00:00</span></div>
+      <h1>{site.nome.toUpperCase()}</h1>
+      <p class="roles">
+        {site.legenda && <span class="tag">[{site.legenda}]</span>}
+        {site.atuacao?.map((a, i) => <>{i > 0 && <br />}{a}</>)}
+      </p>
+      <nav class="home-nav" aria-label="Principal">
+        <a class="btn" href="/projetos/">Projetos</a>
+        <a class="btn" href="/sobre/">Sobre mim</a>
+        <a class="btn" href="/contato/">Contato</a>
+      </nav>
+    </div>
+  </section>
+</Base>

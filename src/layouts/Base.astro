@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource/dm-mono/400.css'
+import '../styles/site.css'
+import {lerConteudo} from '../lib/conteudo'
+
+interface Props {
+  titulo?: string
+  atual?: 'projetos' | 'sobre' | 'contato'
+  semTopo?: boolean
+}
+const {titulo, atual, semTopo} = Astro.props
+const {site} = await lerConteudo()
+const tituloPagina = titulo ? `${titulo} · ${site.nome}` : `${site.nome} · Portfólio audiovisual`
+const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined
+const cartao = Astro.site ? new URL('/compartilhar.jpg', Astro.site) : undefined
+const menu = [
+  ['projetos', 'Projetos'],
+  ['sobre', 'Sobre'],
+  ['contato', 'Contato'],
+] as const
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloPagina}</title>
+    {site.descricaoBusca && <meta name="description" content={site.descricaoBusca} />}
+    <meta name="theme-color" content="#0f2350" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {canonica && <link rel="canonical" href={canonica} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={tituloPagina} />
+    {site.descricaoBusca && <meta property="og:description" content={site.descricaoBusca} />}
+    {canonica && <meta property="og:url" content={canonica} />}
+    {cartao && <meta property="og:image" content={cartao} />}
+    {cartao && <meta name="twitter:card" content="summary_large_image" />}
+  </head>
+  <body>
+    <div id="bg" aria-hidden="true" style={site.fundo && `--bg-img:url('${site.fundo.src}')`}></div>
+    <div class="grain" aria-hidden="true"></div>
+    <main>
+      {
+        !semTopo && (
+          <header class="top">
+            <a class="brand" href="/">
+              {site.nome.toUpperCase()}
+              {site.rodapeNome && <small>{site.rodapeNome}</small>}
+            </a>
+            <nav aria-label="Principal">
+              {menu.map(([rota, nome]) => (
+                <a href={`/${rota}/`} aria-current={atual === rota ? 'page' : undefined}>
+                  {nome}
+                </a>
+              ))}
+            </nav>
+          </header>
+        )
+      }
+      <slot />
+    </main>
+    <slot name="fora" />
+  </body>
+</html>

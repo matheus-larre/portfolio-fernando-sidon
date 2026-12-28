@@ -1,0 +1,18 @@
+# Roda uma única vez, pelo site do GitHub: aba Actions > "Importar conteúdo para o painel" > Run workflow.
+name: Importar conteúdo para o painel
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run importar
+        env:
+          SANITY_TOKEN: ${{ secrets.SANITY_TOKEN }}
