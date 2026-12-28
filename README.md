@@ -2,6 +2,8 @@
 
 Site de portfólio para um editor de vídeo e conformer do Rio de Janeiro, com um painel em que ele mesmo atualiza os projetos, sem mexer em código.
 
+**Site no ar:** [fernandosidon.vercel.app](https://fernandosidon.vercel.app)
+
 ![Página inicial e página de projetos](docs/site.jpg)
 
 ## O problema
