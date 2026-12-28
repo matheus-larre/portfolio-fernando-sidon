@@ -41,6 +41,7 @@ export const projeto = defineType({
         }),
       ],
     }),
+    defineField({name: 'oculto', title: 'Esconder do site', type: 'boolean', group: 'principal', initialValue: false, description: 'Ligue e publique para tirar o projeto do ar sem apagar.'}),
 
     defineField({
       name: 'capa', title: 'Capa', type: 'image', group: 'imagens', options: {hotspot: true},
@@ -76,8 +77,8 @@ export const projeto = defineType({
     defineField({name: 'festivais', title: 'Festivais', type: 'string', group: 'ficha'}),
   ],
   preview: {
-    select: {title: 'titulo', categoria: 'categoria.nome', ano: 'ano', media: 'capa'},
-    prepare: ({title, categoria, ano, media}) => ({title, subtitle: [categoria, ano].filter(Boolean).join(' · '), media}),
+    select: {title: 'titulo', categoria: 'categoria.nome', ano: 'ano', oculto: 'oculto', media: 'capa'},
+    prepare: ({title, categoria, ano, oculto, media}) => ({title, subtitle: [oculto && 'ESCONDIDO', categoria, ano].filter(Boolean).join(' · '), media}),
   },
 })
 

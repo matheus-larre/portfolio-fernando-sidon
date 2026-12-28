@@ -89,7 +89,7 @@ function montar(site: Site, categorias: {id: string; nome: string}[], projetos: 
 const CONSULTA = `{
   "site": *[_id == "site"][0]{..., "atuacao": atuacao[]},
   "categorias": *[_type == "categoria"] | order(orderRank){"id": _id, nome},
-  "projetos": *[_type == "projeto" && defined(titulo)] | order(orderRank){
+  "projetos": *[_type == "projeto" && defined(titulo) && oculto != true] | order(orderRank){
     titulo, "categoria": categoria._ref, tipo, ano, funcao, cliente, direcao, produtora, festivais,
     descricao, sinopse, tamanho, vertical, capaInteira, capa, imagens, links[]{texto, url}
   }

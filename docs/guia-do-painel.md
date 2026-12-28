@@ -1,8 +1,8 @@
 # Guia do painel
 
-Abra o endereço do site com `/painel` no final e entre com a sua conta do Google.
+Abra https://fernandosidon.vercel.app/painel/ e entre com a sua conta do Google.
 
-**Nada vai para o site até você clicar em Publicar.** Depois disso, a mudança aparece em poucos minutos.
+**Nada vai para o site até você clicar em Publicar.** Depois disso, a mudança costuma aparecer em menos de um minuto.
 
 ## Adicionar um projeto
 
@@ -22,11 +22,12 @@ Clique no ícone de recorte da capa e arraste o círculo para o ponto que precis
 
 ## Mudar a ordem
 
-Na lista de projetos, arraste pelos pontinhos à esquerda. Isso vale na hora, sem precisar publicar.
+Na lista de projetos, arraste pelos pontinhos à esquerda. Não precisa clicar em Publicar.
 
-## Apagar um projeto
+## Esconder ou apagar um projeto
 
-Abra o projeto, clique na setinha ou nos três pontos ao lado de **Publicar** e escolha a opção de excluir. Se só quiser esconder por um tempo, escolha a de cancelar a publicação.
+- **Esconder:** abra o projeto, ligue **Esconder do site** e clique em **Publicar**. Para voltar, é só desligar e publicar de novo.
+- **Apagar:** abra o projeto, clique nos três pontinhos ao lado de **Publicar** e em **Excluir**.
 
 ## Sobre mim, contatos e fundo
 
