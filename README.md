@@ -1,35 +1,36 @@
 # Portfólio Fernando Sidon
 
-Site de portfólio audiovisual, com painel de edição próprio.
+Site de portfólio para um editor de vídeo e conformer do Rio de Janeiro, com um painel em que ele mesmo atualiza os projetos, sem mexer em código.
 
-- **Site:** [Astro](https://astro.build), páginas estáticas
-- **Painel:** [Sanity](https://www.sanity.io), dentro do próprio site, em `/painel`
-- **Hospedagem:** Vercel (plano Hobby)
+![Página inicial e página de projetos](docs/site.jpg)
 
-## Como funciona
+## O problema
 
-O conteúdo é editado no painel. Ao publicar, o Sanity avisa a Vercel, que refaz o site em poucos minutos.
-Enquanto o `projectId` de `sanity.projeto.mjs` estiver vazio, ou o painel ainda não tiver conteúdo, o site usa a pasta `conteudo/`.
-Se o painel estiver fora do ar na hora de publicar, a publicação falha e a versão anterior continua no ar.
+O Fernando trabalha com edição, conform, laboratório digital e produção, e precisava reunir tudo num lugar só. Os requisitos eram ter uma leitura enxuta, funcionar bem no celular, não ter custo de hospedagem e poder ser editado por ele depois da entrega.
 
-| Pasta | O que tem |
-| --- | --- |
-| `src/pages` | Início, Projetos, Sobre, Contato e 404 |
-| `src/lib/conteudo.ts` | Leitura do conteúdo (painel ou pasta) |
-| `src/lib/mosaico.ts` | Encaixe dos quadros da página Projetos |
-| `painel/esquemas.ts` | Campos do painel |
-| `conteudo/` | Conteúdo inicial, usado na importação |
-| `scripts/importar.mjs` | Leva `conteudo/` para o painel |
+## O que o site faz
 
-## Colocar no ar (tudo pelo navegador)
+- Projetos organizados por categoria, com filtros
+- Detalhes em um card, com link próprio para compartilhar cada projeto
+- Botão voltar do celular fecha o card, sem sair da página
+- Painel em português para criar, editar e ordenar projetos, trocar fotos, textos, contatos e o fundo
+- Imagens em vários tamanhos, para cada tela baixar só o necessário
 
-1. **Vercel:** Add New > Project, importe este repositório e clique em Deploy.
-2. **Sanity:** crie um projeto em sanity.io/manage, com dataset `production` **público**. Coloque o Project ID em `sanity.projeto.mjs`.
-3. **Liberar o painel:** no projeto do Sanity, API > CORS origins, adicione o endereço do site com *Allow credentials* ligado.
-4. **Importar o conteúdo:** em API > Tokens, crie um token de *Editor*. No GitHub, Settings > Secrets and variables > Actions, salve como `SANITY_TOKEN`. Depois, aba Actions > *Importar conteúdo para o painel* > Run workflow. Ao terminar, apague o token no Sanity.
-5. **Publicação automática:** na Vercel, Settings > Git > Deploy Hooks, crie um hook da branch `main`. No Sanity, API > Webhooks, crie um webhook com esse endereço, dataset `production`, para *Create*, *Update* e *Delete*, com o filtro `_type in ["projeto", "categoria", "site"]`.
+## Tecnologias
 
-Para domínio próprio, crie na Vercel a variável `SITE_URL` (ex.: `https://exemplo.com`) e adicione o domínio também nos CORS origins.
+| Parte | Escolha | Por quê |
+| --- | --- | --- |
+| Site | Astro e TypeScript | Gera páginas estáticas, com pouco JavaScript |
+| Painel | Sanity | Edição visual, com rascunho e publicação, no plano gratuito |
+| Hospedagem | Vercel | Publica a cada mudança no código ou no conteúdo |
+| Importação | Node e GitHub Actions | Leva o conteúdo inicial para o painel sem instalar nada |
+
+## Decisões de projeto
+
+- **Mosaico sem buracos.** Cada projeto tem um tamanho escolhido no painel. Quando uma linha não fecha, o código alarga os quadros dela, no computador e no celular ([`mosaico.ts`](src/lib/mosaico.ts)).
+- **Uma única fonte de conteúdo.** As páginas não sabem de onde os dados vêm. Sem o painel configurado, o site usa a pasta `conteudo/` ([`conteudo.ts`](src/lib/conteudo.ts)).
+- **Falha segura.** Se o painel estiver fora do ar durante a publicação, ela é cancelada e a versão anterior continua no ar.
+- **Importação repetível.** O script só cria o que não existe e nunca sobrescreve o que já foi editado ([`importar.mjs`](scripts/importar.mjs)).
 
 ## Rodar no computador
 
@@ -39,3 +40,12 @@ Precisa de Node 22.21 ou mais novo.
 npm install
 npm run dev
 ```
+
+## Documentação
+
+- [Como colocar no ar](docs/publicacao.md)
+- [Guia do painel, para quem edita o conteúdo](docs/guia-do-painel.md)
+
+## Autoria
+
+Desenvolvido por [Matheus Larré](https://github.com/matheus-larre). As imagens e os vídeos dos projetos pertencem aos seus respectivos autores e produtoras.
